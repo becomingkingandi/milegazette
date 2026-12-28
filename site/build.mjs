@@ -20,6 +20,25 @@ const fix = (s = "") => s.replace(/ \([^()]*\bI(?:['’]ve|['’]d| )[^()]*\)/g,
 // to site/cards-checked.json. Anywhere else, a sentence quoting a card's fee, offer or earning rate is left out.
 const CHECKED = new Set(JSON.parse(await fs.readFile(path.join(ROOT, "site/cards-checked.json"), "utf8")));
 const RETIRED = new Set(JSON.parse(await fs.readFile(path.join(ROOT, "vercel.json"), "utf8")).redirects.map((r) => r.source));
+// One strong page per place or topic. Pages in site/kept/ are the checked version and always win over a file of the same name.
+// A new story is held back if the Gazette already covers its place, or if it is one more guide to cheap flights. To publish it
+// anyway, add its address to site/covered.json. Better: improve the page that is already there.
+const COVERED = new Set(JSON.parse(await fs.readFile(path.join(ROOT, "site/covered.json"), "utf8")));
+const KEPT = path.join(ROOT, "site/kept");
+const words = (s) => new Set(s.toLowerCase().replace(/(?:19|20)\d\d/g, "").split(/[^a-z]+/).filter((w) => w.length > 2 && !/^(the|and|for|how|what|when|where|with|your|from|best|guide|guides|travel|trip|tips|tricks|budget|cheap|cheapest|day|days|hours|hour|weekend|itinerary|visit|time|stay|eat|month|book|booking|under|save|perfect|local|city|really|actually|work|works|costs?|prices?)$/.test(w)));
+const FARES = /cheap(?:est)?[- ].*(?:flight|airfare|fares?)|(?:flight|airfare).*(?:cheap|tuesday|save|deal)|tuesday.*(?:book|fl(?:y|ight))/i;
+const coveredBy = (url, title) => {
+  if (COVERED.has(url)) return "";
+  const text = `${url.split("/").pop().replace(/-/g, " ")} ${title}`.toLowerCase(), mine = words(text);
+  if (FARES.test(text)) return "/guides/how-to-book-cheap-flights";
+  const place = PLACES.find(([re]) => re.test(text));
+  for (const u of COVERED) {
+    const other = u.split("/").pop().replace(/-/g, " ");
+    if (place && place[0].test(other)) return u;
+    const theirs = words(other); if (mine.size && [...mine].filter((w) => theirs.has(w)).length / Math.min(mine.size, theirs.size || 1) >= 0.67) return u;
+  }
+  return "";
+};
 const CARD = /Sapphire|Amex|American Express|Capital One|Venture X|Platinum Card|\bChase\b|\bCiti\b|Barclay|SkyMiles (?:Gold|Reserve|Platinum)|United Explorer|Bilt/, FIGURE = /\$\s?\d|\d[\d,]*[- ](?:bonus )?(?:point|mile|Ultimate|Membership)|\b\d(?:\.\d)?x\b|\b\d+%/;
 const noCardFigures = (h) => h.replace(/<(p|li)>([\s\S]*?)<\/\1>/g, (m, t, x) => { const keep = x.split(/(?<=[.!?])\s+/).filter((q) => !(CARD.test(q) && FIGURE.test(q))).join(" "); return keep.trim() ? `<${t}>${keep}</${t}>` : ""; });
 
@@ -48,8 +67,9 @@ async function read() {
       if (e.isDirectory()) files.push([e.name, path.join(dir, e.name, "index.html")]);
       else if (e.name.endsWith(".html") && e.name !== "index.html") files.push([e.name.slice(0, -5), path.join(dir, e.name)]);
     }
+    const kept = (await fs.readdir(path.join(KEPT, section)).catch(() => [])).filter((f) => f.endsWith(".html")).map((f) => [f.slice(0, -5), path.join(KEPT, section, f)]);
     const seen = new Set();
-    for (const [slug, file] of files.sort((a, b) => b[1].endsWith("/index.html") - a[1].endsWith("/index.html"))) {
+    for (const [slug, file] of [...kept, ...files.sort((a, b) => b[1].endsWith("/index.html") - a[1].endsWith("/index.html"))]) {
       if (slug === "emerald-reserve" || seen.has(slug)) continue;
       seen.add(slug);
       if (RETIRED.has(`/${section}/${slug}`)) continue;
@@ -62,16 +82,18 @@ async function read() {
       if (!body) body = clean(first(main, /<article[^>]*>([\s\S]*?)<\/article>/) || "");
       const title = fix(strip(first(main, /<h1[^>]*>([\s\S]*?)<\/h1>/) || ""));
       if (!title || strip(body).length < 200) { console.warn("Skipped, no readable article:", section, slug); continue; }
+      const dup = section !== "cards" && coveredBy(`/${section}/${slug}`, title);
+      if (dup) { console.warn("Held back, already covered by", dup + ":", slug); continue; }
       const eyebrow = strip(first(main, /class="eyebrow"[^>]*>([\s\S]*?)<\/p>/) || ""), my = eyebrow.match(/([A-Z][a-z]+)(?: \d{1,2},)? (20\d\d)/);
       const date = my && MONTHS.includes(my[1]) ? `${my[2]}-${String(MONTHS.indexOf(my[1]) + 1).padStart(2, "0")}` : "";
       const url = `/${section}/${slug}`, twin = titles.get(title.toLowerCase());
       if (!twin) titles.set(title.toLowerCase(), url);
       const own = (t) => strip(section === "cards" ? t : noTravelTales(noCardFigures(`<p>${t}</p>`)));
       const lede = own(fix(strip(first(main, /class="lede"[^>]*>([\s\S]*?)<\/p>/) || "")));
-      list.push({ url, section, slug, title, body, lede, date, twin, desc: own(fix(first(html, /<meta name="description" content="([^"]*)"/) || "")) || lede || title, mins: Math.max(1, Math.round(strip(body).split(" ").length / 220)), photo: photoFor(slug, title) });
+      list.push({ checked: file.startsWith(KEPT), url, section, slug, title, body, lede, date, twin, desc: own(fix(first(html, /<meta name="description" content="([^"]*)"/) || "")) || lede || title, mins: Math.max(1, Math.round(strip(body).split(" ").length / 220)), photo: photoFor(slug, title) });
     }
   }
-  return list.sort((a, b) => b.date.localeCompare(a.date) || hash(a.slug) - hash(b.slug));
+  return list.sort((a, b) => b.date.localeCompare(a.date) || b.checked - a.checked || hash(a.slug) - hash(b.slug));
 }
 const nice = (d) => { const [y, m] = d.split("-").map(Number); return `${MONTHS[m - 1]} ${y}`; };
 const line = (a) => `<p class="line">${a.date ? `<time datetime="${a.date}">${nice(a.date)}</time> · ` : ""}${a.mins} min read</p>`;
@@ -96,7 +118,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">\n' : ""}<meta propert
 <meta property="og:url" content="${SITE}${canon}">
 <meta property="og:image" content="${image || photoFor("lisbon-home", "Lisbon").src}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+${front ? '<meta name="google-site-verification" content="xSI_j7B_Gkm9LfISbugW3TpHShby_g5lq_jr6hs9q7k">\n' : ""}<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
 <link rel="alternate" type="application/rss+xml" title="${NAME}" href="/feed.xml">
 <link rel="stylesheet" href="/assets/news.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZJ4Y0PC1W0"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});gtag("consent","default",{analytics_storage:"granted",region:["US"]});gtag("js",new Date());gtag("config","G-ZJ4Y0PC1W0")</script>

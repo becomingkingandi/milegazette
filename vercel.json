@@ -355,6 +355,461 @@
       "source": "/guides/travel-credit-cards-worth-the-annual-fee",
       "destination": "/cards/best-travel-credit-cards",
       "permanent": true
+    },
+    {
+      "source": "/destinations/48-hours-in-lisbon-portugal-itinerary",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/48-hours-in-porto-port-wine-tips",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/cheap-flights-europe-shoulder-season",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/how-to-book-cheap-flights-flexible-dates",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/how-to-spend-48-hours-in-lisbon",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-48-hour-itinerary-budget-tips",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-48-hour-itinerary-on-a-budget",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-on-a-budget-2024-travel-guide",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-on-a-budget-2024",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-porto-azores-cheap-portugal-trip",
+      "destination": "/destinations/lisbon-porto-portugal-trip-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-porto-train-trip-guide",
+      "destination": "/destinations/lisbon-porto-train-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-portugal-48-hour-guide-budget-tips",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-portugal-48-hour-guide-where-to-stay-eat-and-explore",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-portugal-48-hour-itinerary-budget",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-portugal-48-hour-itinerary-on-a-budget",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-portugal-48-hour-itinerary",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-portugal-travel-guide-2025",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-portugal-weekend-itinerary-budget-tips",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-three-day-itinerary-best-neighborhoods-food-tips",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-three-day-itinerary-best-neighborhoods-food",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-travel-guide-2025",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-travel-guide-booking-tips",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-travel-guide-budget",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-travel-guide-neighborhoods-costs-tips",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-travel-guide-neighborhoods-costs",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-travel-guide-neighborhoods-tips",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-travel-guide-where-to-stay-eat-and-save",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-travel-guide-where-to-stay-eat",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-weekend-guide-budget-tips",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-weekend-itinerary-food-neighborhoods",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-cheap-weekend-guide",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-port-tasting-guide-2025",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-port-wine-tasting-guide",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-port-wine-trip-guide",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-portugal-travel-guide-2025",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-portugal-trip-planning-guide",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-portugal-weekend-guide",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-travel-guide-2025",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-travel-guide-affordable-food-wine",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-travel-guide-affordable-port-wine-trip",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-travel-guide-booking-tips",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-travel-guide-where-to-stay-eat-book",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-travel-guide-where-to-stay-eat",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/porto-weekend-guide-budget",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/portugal-travel-guide-2025-costs-tips",
+      "destination": "/destinations/lisbon-porto-portugal-trip-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/portugal-trip-cost-2025",
+      "destination": "/destinations/lisbon-porto-portugal-trip-guide",
+      "permanent": true
+    },
+    {
+      "source": "/guides/best-time-to-visit-lisbon-month-by-month-guide",
+      "destination": "/guides/best-time-to-visit-lisbon-portugal-month-by-month",
+      "permanent": true
+    },
+    {
+      "source": "/guides/best-time-to-visit-lisbon-months-prices-weather",
+      "destination": "/guides/best-time-to-visit-lisbon-portugal-month-by-month",
+      "permanent": true
+    },
+    {
+      "source": "/guides/best-time-to-visit-lisbon-portugal-month-by-month-guide",
+      "destination": "/guides/best-time-to-visit-lisbon-portugal-month-by-month",
+      "permanent": true
+    },
+    {
+      "source": "/guides/best-time-to-visit-porto-portugal-guide",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/guides/booking-cheap-flights-tuesday-afternoon",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-booking-timing",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-europe-2025-tips",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-europe-booking-tips",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-europe-booking-tricks",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-europe-error-fares",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-europe-mistakes",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-europe-shoulder-season",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-europe-timing-tricks",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-europe-tuesday-afternoon",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-europe-tuesday-booking-window",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-europe-tuesday-booking",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-europe-tuesday-bookings",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-europe-tuesday-mistake-fares",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-europe-tuesday-rule",
+      "destination": "/guides/how-to-book-cheap-flights-europe",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheap-flights-google-flights-mistakes",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheapest-days-to-book-flights",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/cheapest-ways-to-book-airfare",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-book-cheap-flights-2025-strategies",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-book-cheap-flights-2025-tips-tricks",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-book-cheap-flights-2025-tips",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-book-cheap-flights-2025-tricks",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-book-cheap-flights-2025",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-book-cheap-flights-2026-strategies",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-book-cheap-flights-2026",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-book-cheap-flights-flexible-dates",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-find-cheap-flights-2025-tips",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-find-cheap-flights-2025-tricks",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-find-cheap-flights-2025",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-find-cheap-flights-2026",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-save-on-flight-bookings-2025",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-save-on-flights-2025",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-save-on-flights-and-hotels-2025",
+      "destination": "/guides/how-to-book-cheap-flights",
+      "permanent": true
+    },
+    {
+      "source": "/guides/lisbon-travel-guide-2025",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/guides/lisbon-travel-guide-budget-tips",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/guides/porto-cheap-eats-local-guide",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/guides/porto-travel-guide-2025",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/guides/porto-travel-guide-budget",
+      "destination": "/destinations/porto-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/lisbon-budget-travel-guide",
+      "destination": "/destinations/lisbon-portugal-travel-guide",
+      "permanent": true
+    },
+    {
+      "source": "/destinations/santa-fe-new-mexico-travel-guide",
+      "destination": "/destinations/santa-fe-new-mexico-guide",
+      "permanent": true
+    },
+    {
+      "source": "/guides/best-time-to-visit-bali-indonesia",
+      "destination": "/guides/best-time-to-visit-bali-indonesia-month-by-month-guide",
+      "permanent": true
     }
   ]
 }
