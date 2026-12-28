@@ -116,7 +116,10 @@ ${signup}
 
 // Every ad on the site comes from site/ads.json. Replace the house ads there, or return a network tag here.
 const ADS = JSON.parse(await fs.readFile(path.join(ROOT, "site/ads.json"), "utf8"));
-const ad = (seed) => { const x = ADS[[...seed].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % ADS.length]; return `<aside class="ad" aria-label="Advertisement"><span>Advertisement</span><a href="${x.url}" rel="sponsored noopener"><strong>${esc(x.head)}</strong><em>${esc(x.copy)}</em><b>${esc(x.cta)}</b></a><small>${esc(x.name)} and ${NAME} are both 3787 McCree companies.</small></aside>`; };
+const hashAd = (s) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+// slot 0 is the slim one at the top of a page, 1 is in the middle, 2 is at the end. One page never shows the same ad twice.
+const ad = (seed, slot = 1) => { const x = ADS[(hashAd(seed) + slot) % ADS.length]; return `<aside class="ad${slot ? "" : " slim"}" aria-label="Advertisement"><span>Advertisement</span><a href="${x.url}" rel="sponsored noopener"><strong>${esc(x.head)}</strong><em>${esc(x.copy)}</em><b>${esc(x.cta)}</b></a><small>${esc(x.name)} and ${NAME} are both 3787 McCree companies.</small></aside>`; };
+const topAd = (seed) => `<div class="wrap">${ad(seed, 0)}</div>`;
 const withAd = (html, seed) => { let n = 0; const total = (html.match(/<\/p>/g) || []).length; return html.replace(/<\/p>/g, (m) => (++n === Math.min(2, total) ? m + ad(seed) : m)); };
 
 const all = await read(), news = all.filter((a) => !a.twin);
@@ -127,26 +130,27 @@ const write = async (rel, data) => { const f = path.join(OUT, rel); await fs.mkd
 for (const a of all) {
   const more = spread(news.filter((n) => n.url !== a.url && n.section === a.section && n.photo.key !== a.photo.key)).slice(0, 4);
   await write(`${a.url.slice(1)}.html`, page({ title: `${a.title} | ${NAME}`, desc: a.desc, url: a.url, canon: a.twin || a.url, type: "article", image: a.photo.src,
-    body: `<article class="wrap read"><header>${kick(a)}<h1>${esc(a.title)}</h1>${a.lede ? `<p class="lede">${esc(a.lede)}</p>` : ""}<p class="by">By <strong>Mile Gazette staff</strong></p>${line(a)}</header>${figure(a.photo, true)}<div class="text">${withAd(a.body, a.slug)}<p class="note">Written with the help of AI. Prices, card fees and offers change, so confirm them with the company before you book or apply.${a.section === "cards" ? " This is general information, not financial advice." : ""}</p></div></article><section class="wrap strip"><h2>More in ${SECTIONS[a.section].toLowerCase()}</h2><div class="row">${more.map((m) => card(m)).join("")}</div></section>` }));
+    body: `${topAd(a.slug)}<article class="wrap read"><header>${kick(a)}<h1>${esc(a.title)}</h1>${a.lede ? `<p class="lede">${esc(a.lede)}</p>` : ""}<p class="by">By <strong>Mile Gazette staff</strong></p>${line(a)}</header>${figure(a.photo, true)}<div class="text">${withAd(a.body, a.slug)}<p class="note">Written with the help of AI. Prices, card fees and offers change, so confirm them with the company before you book or apply.${a.section === "cards" ? " This is general information, not financial advice." : ""}</p>${ad(a.slug, 2)}</div></article><section class="wrap strip"><h2>More in ${SECTIONS[a.section].toLowerCase()}</h2><div class="row">${more.map((m) => card(m)).join("")}</div></section>` }));
 }
 const top = spread(news), [lead, l2, l3, ...rest] = top;
 await write("index.html", page({ title: `${NAME}: travel, points and what trips really cost`, desc: "Destination guides, booking help and plain talk about travel cards and points.", url: "/", front: true,
-  body: `<div class="wrap front3"><div class="colA">${card(l2, "", true)}${rest.slice(0, 2).map((a) => card(a)).join("")}</div>
+  body: `${topAd("home")}<div class="wrap front3"><div class="colA">${card(l2, "", true)}${rest.slice(0, 2).map((a) => card(a)).join("")}</div>
 <article class="story main">${kick(lead)}<h2><a href="${lead.url}">${esc(lead.title)}</a></h2><p class="deck">${esc(lead.lede)}</p>${line(lead)}${figure(lead.photo, true)}<div class="under">${rest.slice(2, 4).map((a) => card(a)).join("")}</div></article>
 <div class="colB">${card(l3, "", true)}<div class="box"><h2>More this month</h2><ol>${rest.slice(4, 10).map((a) => `<li><a href="${a.url}">${esc(a.title)}</a>${line(a)}</li>`).join("")}</ol></div></div></div>
 <div class="wrap">${ad("home")}</div>
 ${Object.keys(SECTIONS).map((s) => { const used = new Set(top.slice(0, 13).map((a) => a.url)), l = spread(news.filter((a) => a.section === s && !used.has(a.url))); return `<section class="wrap strip desk"><h2><a href="/${s}">${SECTIONS[s]}</a></h2><div class="row">${card(l[0], "wide", true)}${l.slice(1, 4).map((a) => card(a)).join("")}</div></section>`; }).join("")}
+<div class="wrap">${ad("home", 2)}</div>
 <section class="wrap strip desk"><h2><a href="/tools">Calculators</a></h2><div class="row"><article class="story"><h3><a href="/tools#points-value">What are your points worth?</a></h3><p class="deck">Cents per point, after taxes and fees.</p></article><article class="story"><h3><a href="/tools#fees">What does the “free” flight cost?</a></h3><p class="deck">Add up the surcharges and compare with the cash fare.</p></article></div></section>` }));
 for (const [s, name] of Object.entries(SECTIONS)) {
   const l = spread(news.filter((a) => a.section === s)), n = 24, seen = new Set();
-  await write(`${s}.html`, page({ title: `${name} | ${NAME}`, desc: INTRO[s], url: `/${s}`, body: `<div class="wrap list"><h1>${name}</h1><p class="lede">${INTRO[s]}</p><div class="row grid">${l.slice(0, n).map((a) => card(a, "", !seen.has(a.photo.key) && Boolean(seen.add(a.photo.key)))).join("")}</div>${l.length > n ? `<h2>All ${name.toLowerCase()}</h2><ul class="plain">${l.slice(n).map((a) => `<li><a href="${a.url}">${esc(a.title)}</a></li>`).join("")}</ul>` : ""}</div>` }));
+  await write(`${s}.html`, page({ title: `${name} | ${NAME}`, desc: INTRO[s], url: `/${s}`, body: `${topAd(s)}<div class="wrap list"><h1>${name}</h1><p class="lede">${INTRO[s]}</p><div class="row grid">${l.slice(0, n).map((a) => card(a, "", !seen.has(a.photo.key) && Boolean(seen.add(a.photo.key)))).join("")}</div>${ad(s)}${l.length > n ? `<h2>All ${name.toLowerCase()}</h2><ul class="plain">${l.slice(n).map((a) => `<li><a href="${a.url}">${esc(a.title)}</a></li>`).join("")}</ul>` : ""}</div>` }));
 }
 await write("search.html", page({ title: `Search | ${NAME}`, desc: "Search Mile Gazette.", url: "/search", noindex: true, body: `<div class="wrap list"><h1>Search</h1><label for="q" class="big-label">What are you looking for?</label><input id="q" type="search" data-search autocomplete="off"><p id="count" role="status"></p><div class="row grid">${news.map((a) => card(a).replace('<article class="', `<article data-find="${esc(`${a.title} ${a.lede} ${SECTIONS[a.section]}`.toLowerCase())}" class="`)).join("")}</div></div>` }));
 
 const old = async (f) => (await fs.readFile(path.join(ROOT, f, "index.html"), "utf8"));
 const forms = [...(await old("tools")).matchAll(/<form id="([\w-]+)" ?[^>]*?(data-[\w-]+-calculator)[^>]*>([\s\S]*?)<\/form>/g)].map((m) => `<form id="${m[1]}" ${m[2]}>${m[3].replace(/ (class|style)="[^"]*"/g, "").replace(/<p>(Redemption|Surcharge) check<\/p>/g, "")}</form>`);
 if (forms.length !== 2) throw new Error("Calculators missing from tools/index.html");
-await write("tools.html", page({ title: `Points calculators | ${NAME}`, desc: "Work out what your points are worth and what an award flight really costs.", url: "/tools", body: `<div class="wrap list"><h1>Calculators</h1><p class="lede">Nothing you type leaves your browser.</p><div class="calcs">${forms.join("")}</div></div>` }));
+await write("tools.html", page({ title: `Points calculators | ${NAME}`, desc: "Work out what your points are worth and what an award flight really costs.", url: "/tools", body: `<div class="wrap list">${ad("tools", 0)}<h1>Calculators</h1><p class="lede">Nothing you type leaves your browser.</p><div class="calcs">${forms.join("")}</div>${ad("tools")}</div>` }));
 for (const [f, t] of [["about", "About"], ["methodology", "How we work"], ["affiliate-disclosure", "Affiliate disclosure"], ["privacy", "Privacy"], ["terms", "Terms"]]) {
   const h = await old(f), main = first(h, /<main[^>]*>([\s\S]*?)<\/main>/) || "", lede = strip(first(main, /<p class="lede"[^>]*>([\s\S]*?)<\/p>/) || "");
   const extra = f === "about" ? "<h2>How stories are made</h2><p>Stories are written with the help of AI and published automatically. We do not check every price by hand, and photos are openly licensed file photos. Confirm costs and terms with the company before you spend money.</p>" : "";
