@@ -14,7 +14,18 @@ const first = (t, re) => (t.match(re) || [])[1];
 const today = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" }).format(new Date());
 
 // Titles that lost their year ("Cheap Flights in: 7 Tactics") and claims of first-hand testing nobody can back up.
-const fix = (s = "") => s.replace(/ (?:in|for|of)(?=:)/g, "").replace(/ in \((?=[A-Z$])/g, " (").replace(/We tested 20\+ (?:travel )?cards(?:\.| to find)/gi, (m) => (m.endsWith(".") ? "" : "A look at")).replace(/We tested cards/g, "We compared cards").replace(/We tested/g, "We looked at").replace(/we tested/gi, "we looked at").replace(/: How I Did It(?: \(And You Can Too\))?/, ": How to Do It").replace(/ \(I(?:'|’|&#39;)ve Done It 6 Times\)/, "").replace(/\bin (?=\?|$)/, "").trim().replace(/^[a-z]/, (c) => c.toUpperCase());
+const fix = (s = "") => s.replace(/ \([^()]*\bI(?:['’]ve|['’]d| )[^()]*\)/g, "").replace(/ (?:in|for|of)(?=:)/g, "").replace(/ in \((?=[A-Z$])/g, " (").replace(/We tested 20\+ (?:travel )?cards(?:\.| to find)/gi, (m) => (m.endsWith(".") ? "" : "A look at")).replace(/We tested cards/g, "We compared cards").replace(/We tested/g, "We looked at").replace(/we tested/gi, "we looked at").replace(/: How I Did It(?: \(And You Can Too\))?/, ": How to Do It").replace(/ \(I(?:'|’|&#39;)ve Done It 6 Times\)/, "").replace(/\bin (?=\?|$)/, "").trim().replace(/^[a-z]/, (c) => c.toUpperCase());
+
+// Card fees and offers go out of date fast. Card stories appear only after their facts are checked and the slug is added
+// to site/cards-checked.json. Anywhere else, a sentence quoting a card's fee, offer or earning rate is left out.
+const CHECKED = new Set(JSON.parse(await fs.readFile(path.join(ROOT, "site/cards-checked.json"), "utf8")));
+const RETIRED = new Set(JSON.parse(await fs.readFile(path.join(ROOT, "vercel.json"), "utf8")).redirects.map((r) => r.source));
+const CARD = /Sapphire|Amex|American Express|Capital One|Venture X|Platinum Card|\bChase\b|\bCiti\b|Barclay|SkyMiles (?:Gold|Reserve|Platinum)|United Explorer|Bilt/, FIGURE = /\$\s?\d|\d[\d,]*[- ](?:bonus )?(?:point|mile|Ultimate|Membership)|\b\d(?:\.\d)?x\b|\b\d+%/;
+const noCardFigures = (h) => h.replace(/<(p|li)>([\s\S]*?)<\/\1>/g, (m, t, x) => { const keep = x.split(/(?<=[.!?])\s+/).filter((q) => !(CARD.test(q) && FIGURE.test(q))).join(" "); return keep.trim() ? `<${t}>${keep}</${t}>` : ""; });
+
+// Nobody at the Gazette took these trips, so sentences that claim a personal one are left out.
+const MINE = /\bI['’](?:ve|d|m|ll)\b|\bI (?=[a-z])|\b[Mm]y\b/;
+const noTravelTales = (h) => h.replace(/<(p|li)>([\s\S]*?)<\/\1>/g, (m, t, x) => { const keep = x.split(/(?<=[.!?])\s+/).filter((q) => !MINE.test(q)).join(" "); return keep.trim() ? `<${t}>${keep}</${t}>` : ""; });
 
 const PHOTOS = JSON.parse(await fs.readFile(path.join(ROOT, "site/photos.json"), "utf8"));
 const PLACES = [[/amalfi|positano/, ["amalfi1"]], [/algarve/, ["algarve"]], [/lisbon/, ["lisbon", "lisbon2", "lisbon3", "lisbon4", "lisbon5", "lisbon6", "lisbon7"]], [/\bporto\b/, ["porto", "porto2", "porto3", "porto4"]], [/portugal/, ["algarve", "lisbon6", "porto2"]], [/boston/, ["boston1", "boston2"]], [/chicago/, ["chicago1", "chicago2"]], [/edinburgh/, ["edinburgh"]], [/krak/, ["krakow"]], [/nashville/, ["nashville"]], [/san juan|puerto rico/, ["san-juan"]], [/tallinn/, ["tallinn"]], [/vancouver/, ["vancouver"]], [/dublin|ireland/, ["dublin1", "dublin2", "dublin3"]], [/machu/, ["machu1", "machu2"]], [/budapest/, ["budapest1", "budapest2"]], [/phuket/, ["phuket"]], [/tulum/, ["tulum"]], [/santa fe/, ["santa-fe"]], [/portland, maine|portland maine/, ["portland-maine"]], [/oahu|waikiki/, ["oahu"]], [/hawaii/, ["hawaii", "oahu"]], [/las vegas/, ["vegas"]], [/heathrow|london/, ["london"]], [/kyoto/, ["kyoto"]], [/tokyo/, ["tokyo"]], [/japan/, ["kyoto", "tokyo"]], [/bangkok|thailand/, ["bangkok"]], [/\bbali\b/, ["bali"]], [/barcelona/, ["barcelona"]], [/\bparis\b/, ["paris"]], [/\brome\b/, ["rome"]], [/\bnyc\b|new york/, ["new-york"]], [/amsterdam/, ["amsterdam"]], [/iceland|reykjav/, ["iceland"]], [/mexico city/, ["mexico-city"]], [/miami/, ["miami"]], [/seoul/, ["seoul"]], [/singapore/, ["singapore"]], [/marrakech|morocco/, ["marrakech"]], [/greece|rhodes/, ["rhodes"]]];
@@ -41,10 +52,13 @@ async function read() {
     for (const [slug, file] of files.sort((a, b) => b[1].endsWith("/index.html") - a[1].endsWith("/index.html"))) {
       if (slug === "emerald-reserve" || seen.has(slug)) continue;
       seen.add(slug);
+      if (RETIRED.has(`/${section}/${slug}`)) continue;
+      if (section === "cards" && !CHECKED.has(slug)) { console.warn("Held back until its card facts are checked:", slug); continue; }
       const html = await fs.readFile(file, "utf8").catch(() => "");
       const main = first(html, /<main[^>]*>([\s\S]*?)<\/main>/) || "";
       const items = [...main.split("<aside")[0].matchAll(/<div class="item">\s*<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)<\/div>/g)];
-      let body = items.map((m) => `<h2>${fix(strip(m[1]))}</h2>${fix(clean(m[2]))}`).join("\n");
+      const text = (h) => (section === "cards" ? h : noTravelTales(noCardFigures(h)));
+      let body = items.map((m) => [fix(strip(m[1])), text(fix(clean(m[2])))]).filter(([, h]) => strip(h)).map(([t, h]) => `<h2>${t}</h2>${h}`).join("\n");
       if (!body) body = clean(first(main, /<article[^>]*>([\s\S]*?)<\/article>/) || "");
       const title = fix(strip(first(main, /<h1[^>]*>([\s\S]*?)<\/h1>/) || ""));
       if (!title || strip(body).length < 200) { console.warn("Skipped, no readable article:", section, slug); continue; }
@@ -52,8 +66,9 @@ async function read() {
       const date = my && MONTHS.includes(my[1]) ? `${my[2]}-${String(MONTHS.indexOf(my[1]) + 1).padStart(2, "0")}` : "";
       const url = `/${section}/${slug}`, twin = titles.get(title.toLowerCase());
       if (!twin) titles.set(title.toLowerCase(), url);
-      const lede = fix(strip(first(main, /class="lede"[^>]*>([\s\S]*?)<\/p>/) || ""));
-      list.push({ url, section, slug, title, body, lede, date, twin, desc: fix(first(html, /<meta name="description" content="([^"]*)"/) || lede), mins: Math.max(1, Math.round(strip(body).split(" ").length / 220)), photo: photoFor(slug, title) });
+      const own = (t) => strip(section === "cards" ? t : noTravelTales(noCardFigures(`<p>${t}</p>`)));
+      const lede = own(fix(strip(first(main, /class="lede"[^>]*>([\s\S]*?)<\/p>/) || "")));
+      list.push({ url, section, slug, title, body, lede, date, twin, desc: own(fix(first(html, /<meta name="description" content="([^"]*)"/) || "")) || lede || title, mins: Math.max(1, Math.round(strip(body).split(" ").length / 220)), photo: photoFor(slug, title) });
     }
   }
   return list.sort((a, b) => b.date.localeCompare(a.date) || hash(a.slug) - hash(b.slug));
@@ -84,7 +99,7 @@ ${noindex ? '<meta name="robots" content="noindex,follow">\n' : ""}<meta propert
 <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
 <link rel="alternate" type="application/rss+xml" title="${NAME}" href="/feed.xml">
 <link rel="stylesheet" href="/assets/news.css">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZJ4Y0PC1W0"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-ZJ4Y0PC1W0")</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZJ4Y0PC1W0"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});gtag("consent","default",{analytics_storage:"granted",region:["US"]});gtag("js",new Date());gtag("config","G-ZJ4Y0PC1W0")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -142,3 +157,5 @@ await write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmln
 await write("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${NAME}</title><link>${SITE}/</link><description>Travel, points and what trips really cost.</description>\n${news.slice(0, 30).map((a) => `<item><title>${esc(a.title)}</title><link>${SITE}${a.url}</link><guid>${SITE}${a.url}</guid><description>${esc(a.lede)}</description></item>`).join("\n")}\n</channel></rss>\n`);
 await write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Built ${all.length} stories (${all.length - news.length} duplicates point to the original). Lead: ${lead.title}`);
+// Proves to IndexNow that this site is ours. See .github/workflows/indexnow.yml.
+await write("a08e39d1e481029a206b7851fd745804.txt", "a08e39d1e481029a206b7851fd745804");

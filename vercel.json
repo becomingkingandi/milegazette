@@ -88,12 +88,12 @@
     },
     {
       "source": "/cards/best-travel-credit-cards-for-europe-2024",
-      "destination": "/cards/best-travel-credit-cards-for-europe",
+      "destination": "/cards/best-travel-cards-no-foreign-transaction-fee",
       "permanent": true
     },
     {
       "source": "/cards/best-travel-credit-cards-for-flights-2025",
-      "destination": "/cards/best-travel-credit-cards-for-flights",
+      "destination": "/cards/best-travel-credit-cards",
       "permanent": true
     },
     {
@@ -170,6 +170,191 @@
       "source": "/credit-scores",
       "destination": "/cards",
       "permanent": false
+    },
+    {
+      "source": "/cards/bangkok-budget-travel-credit-cards-no-foreign-fees",
+      "destination": "/cards/best-travel-cards-no-foreign-transaction-fee",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-cards-airfare-hotel-credits",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-cards-airline-fee-credits",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-cards-airline-fees",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-cards-for-airline-lounges",
+      "destination": "/cards/best-travel-cards-for-airline-lounge-access",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-cards-for-airline-miles",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-cards-for-booking-flights",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-cards-for-flights-and-hotels",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-cards-for-flights-hotel-points",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-cards-for-flights-hotels",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-cards-for-flights",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-cards-for-frequent-flyers",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-cards",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-2024-airlines-hotels",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-2024-compared",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-2024",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-2025",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-for-2025",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-for-2026",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-for-europe",
+      "destination": "/cards/best-travel-cards-no-foreign-transaction-fee",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-for-flights-and-hotels",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-for-flights-hotels",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-for-flights",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-for-free-flights-2025",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-for-mileage-collectors-2024",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-for-miles-in-2024",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/best-travel-credit-cards-for-miles-in-2025",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/chase-sapphire-preferred-vs-capital-one-venture-x-2025",
+      "destination": "/cards/chase-sapphire-preferred-vs-capital-one-venture-x",
+      "permanent": true
+    },
+    {
+      "source": "/cards/travel-cards-lounge-access",
+      "destination": "/cards/best-travel-cards-for-airline-lounge-access",
+      "permanent": true
+    },
+    {
+      "source": "/cards/travel-cards-worth-the-annual-fee",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/cards/travel-credit-cards-worth-the-annual-fee",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/guides/best-travel-credit-cards-for-flights",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/guides/best-travel-credit-cards",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/guides/chase-sapphire-preferred-vs-capital-one-venture-travel-cards",
+      "destination": "/cards/chase-sapphire-preferred-vs-capital-one-venture-x",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-avoid-travel-card-foreign-transaction-fees",
+      "destination": "/cards/best-travel-cards-no-foreign-transaction-fee",
+      "permanent": true
+    },
+    {
+      "source": "/guides/travel-credit-cards-airline-fees",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
+    },
+    {
+      "source": "/guides/travel-credit-cards-worth-the-annual-fee",
+      "destination": "/cards/best-travel-credit-cards",
+      "permanent": true
     }
   ]
 }
