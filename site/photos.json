@@ -1,0 +1,500 @@
+{
+ "paris": {
+  "file": "2/25/Eiffel_Tower,_Paris_7th_002.JPG",
+  "license": "CC BY-SA 3.0",
+  "by": "Moonik",
+  "caption": "The Eiffel Tower, Paris"
+ },
+ "tokyo": {
+  "file": "3/35/Minato_City,_Tokyo,_Japan.jpg",
+  "license": "CC BY 4.0",
+  "by": "David Kernan",
+  "caption": "Minato, Tokyo"
+ },
+ "london": {
+  "file": "e/e3/London,_Tower_Bridge_--_2016_--_4787.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Dietmar Rabich",
+  "caption": "Tower Bridge, London"
+ },
+ "barcelona": {
+  "file": "6/6f/Plaça_Sagrada_Família,_house_1_to_7_Barcelona,_Spain_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Reda Kerbush",
+  "caption": "Apartment blocks in Barcelona"
+ },
+ "lisbon": {
+  "file": "e/e9/View_from_Castelo_de_S._Jorge_-_Lisbon_-_Portugal.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "NorbertNagel",
+  "caption": "Lisbon from the castle of São Jorge"
+ },
+ "porto": {
+  "file": "2/21/Rabelo_boats_and_Ribeira_seen_from_Cais_de_Gaia,_20250605_1623_9879.jpg",
+  "license": "CC BY 4.0",
+  "by": "Jakub Hałun",
+  "caption": "The Ribeira district, Porto"
+ },
+ "bangkok": {
+  "file": "b/be/2016_Bangkok,_Widoki_z_promu_na_rzece_Menam_(01).jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Marcin Konsek",
+  "caption": "The Chao Phraya river, Bangkok"
+ },
+ "rome": {
+  "file": "5/53/Colosseum_in_Rome,_Italy_-_April_2007.jpg",
+  "license": "CC BY-SA 2.5",
+  "by": "Diliff",
+  "caption": "The Colosseum, Rome"
+ },
+ "mexico-city": {
+  "file": "c/cd/Av._de_la_Republica,_Mexico_City_2020.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Carlos Valenzuela",
+  "caption": "Avenida de la República, Mexico City"
+ },
+ "marrakech": {
+  "file": "1/18/Stucco_of_Saadian_Tombs,_Morocco_(1).jpg",
+  "license": "CC BY-SA 3.0",
+  "by": "M0tty",
+  "caption": "The Saadian Tombs, Marrakech"
+ },
+ "bali": {
+  "file": "c/c0/Brantan_Bali_Pura-Ulun-Danu-Bratan-01.jpg",
+  "license": "CC BY-SA 3.0",
+  "by": "CEphoto, Uwe Aranas",
+  "caption": "Pura Ulun Danu Bratan, Bali"
+ },
+ "kyoto": {
+  "file": "e/ed/Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_(Hokan-ji_Temple),_Kyoto,_Japan.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Basile Morin",
+  "caption": "The Yasaka pagoda, Kyoto"
+ },
+ "new-york": {
+  "file": "f/f7/Manhattan_skyline_from_Upper_New_York_Bay,_20231001_1041_0889.jpg",
+  "license": "CC BY 4.0",
+  "by": "Jakub Hałun",
+  "caption": "Lower Manhattan from the bay"
+ },
+ "auckland": {
+  "file": "f/ff/Auckland_Skyline_as_seen_from_Devonport_20100128_3.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "DXR",
+  "caption": "Auckland from Devonport"
+ },
+ "mumbai": {
+  "file": "d/df/Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "iMahesh",
+  "caption": "The Taj Mahal Palace hotel, Mumbai"
+ },
+ "lobby1": {
+  "file": "7/71/Lobby_hall_with_couches_and_chandelier_at_The_Fullerton_Bay_Hotel_Singapore.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Basile Morin",
+  "caption": "A hotel lobby in Singapore"
+ },
+ "lobby2": {
+  "file": "b/b9/Interior_of_the_lobby_coffee_and_drinks_at_The_Fullerton_Bay_Hotel_Singapore.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Basile Morin",
+  "caption": "A hotel lobby lounge in Singapore"
+ },
+ "lobby3": {
+  "file": "b/be/Reception_lounge_at_Amantaka_luxury_Resort_&_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Basile Morin",
+  "caption": "A hotel reception in Luang Prabang, Laos"
+ },
+ "pool": {
+  "file": "9/92/Ideal_Beach_Resort_Pool_Mahabalipuram_Sep22_R16_06310.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Timothy A. Gonsalves",
+  "caption": "A resort pool in Mahabalipuram, India"
+ },
+ "beach1": {
+  "file": "5/51/Havelock_Island,_Mangrove_tree_on_the_beach,_Andaman_Islands.jpg",
+  "license": "CC BY 4.0",
+  "by": "Vyacheslav Argenberg",
+  "caption": "A beach in the Andaman Islands"
+ },
+ "beach2": {
+  "file": "1/12/Malapascua_(island),_Tropical_beach,_Philippines.jpg",
+  "license": "CC BY 4.0",
+  "by": "Vyacheslav Argenberg",
+  "caption": "Malapascua, the Philippines"
+ },
+ "airport1": {
+  "file": "8/87/Suvarnabhumi_Airport_Terminal_C_interior_(I).jpg",
+  "license": "CC BY 4.0",
+  "by": "Supanut Arunoprayote",
+  "caption": "Suvarnabhumi Airport, Bangkok"
+ },
+ "airport2": {
+  "file": "0/05/Suvarnabhumi_Airport_Terminal_E_interior_(II).jpg",
+  "license": "CC BY 4.0",
+  "by": "Supanut Arunoprayote",
+  "caption": "An airport concourse in Bangkok"
+ },
+ "plane1": {
+  "file": "3/3f/Airbus_A350-941_F-WWCF_MSN002_ILA_Berlin_2016_17.jpg",
+  "license": "CC BY 4.0",
+  "by": "Julian Herzog",
+  "caption": "An Airbus A350 near the ground"
+ },
+ "plane2": {
+  "file": "8/8b/Airbus_A350-941_F-WWCF_MSN002_ILA_Berlin_2016_23.jpg",
+  "license": "CC BY 4.0",
+  "by": "Julian Herzog",
+  "caption": "An Airbus A350 engine"
+ },
+ "wing1": {
+  "file": "8/8c/Embraer_190_-_Wing_and_winglet_at_sunset.jpg",
+  "license": "CC BY-SA 3.0",
+  "by": "PierreSelim",
+  "caption": "The view over a wing at sunset"
+ },
+ "wing2": {
+  "file": "5/56/Airbus_A321_wing_Interjet_2017.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Carlos Valenzuela",
+  "caption": "The view over an Airbus A321 wing"
+ },
+ "cruise1": {
+  "file": "5/5a/Anthem_of_the_Seas_(ship,_2015)_at_Liverpool_2021-3.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Rodhullandemu",
+  "caption": "A cruise ship at Liverpool"
+ },
+ "cruise2": {
+  "file": "1/1c/Radiance_of_the_Seas,_Fremantle,_2015_(03).JPG",
+  "license": "CC BY-SA 4.0",
+  "by": "Bahnfrend",
+  "caption": "A cruise ship at Fremantle, Australia"
+ },
+ "train1": {
+  "file": "4/41/Shanghai_railway_station_high_speed_train-20150519-RM-110555.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Ermell",
+  "caption": "A high-speed train in Shanghai"
+ },
+ "train2": {
+  "file": "0/03/High-speed_train_at_platform_in_Milano_Stazione_Centrale.jpg",
+  "license": "CC BY-SA 3.0",
+  "by": "Daniel Case",
+  "caption": "Milan Central station"
+ },
+ "onsen": {
+  "file": "a/af/Beppu_Umi-jigoku04n4272.jpg",
+  "license": "CC BY 2.5",
+  "by": "663highland",
+  "caption": "Hot springs in Beppu, Japan"
+ },
+ "algarve": {
+  "file": "1/1d/Layered_coastal_cliffs_at_Cabo_de_São_Vicente_-_Portugal_-_2015-08-03.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Norbert Nagel",
+  "caption": "Cape St. Vincent, the Algarve"
+ },
+ "amsterdam": {
+  "file": "e/ef/Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Basile Morin",
+  "caption": "Canal houses in Amsterdam"
+ },
+ "seoul": {
+  "file": "5/5d/Gyeonghoeru_(Royal_Banquet_Hall)_at_Gyeongbokgung_Palace,_Seoul.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Frank Schulenburg",
+  "caption": "Gyeongbokgung Palace, Seoul"
+ },
+ "hawaii": {
+  "file": "9/9b/Kohala_coast_at_the_Big_Island_of_Hawaii_from_the_air.jpg",
+  "license": "CC BY-SA 3.0",
+  "by": "George",
+  "caption": "The Kohala coast, Hawaii"
+ },
+ "dining1": {
+  "file": "f/f3/Restaurant_room_of_Amantaka_luxury_Resort_&_Hotel_in_Luang_Prabang_Laos.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Basile Morin",
+  "caption": "A hotel dining room in Luang Prabang, Laos"
+ },
+ "dining2": {
+  "file": "e/ef/Restaurant_Näsinneula.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "kallerna",
+  "caption": "A tower restaurant in Tampere, Finland"
+ },
+ "lake": {
+  "file": "b/ba/Panixersee_(Lag_da_Pigniu)_boven_Andiast._26-09-2025._(d.j.b.)_14.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Dominicus Johannes Bergsma",
+  "caption": "A mountain lake in Switzerland"
+ },
+ "alps": {
+  "file": "b/bc/Stubaier_Alpen.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Jörg Braukmann",
+  "caption": "The Stubai Alps, Austria"
+ },
+ "rhodes": {
+  "file": "0/01/Trou_hole_walls_muraille_Rhodes_Port_Harbour.jpg",
+  "license": "CC0",
+  "by": "Jebulon",
+  "caption": "The harbor at Rhodes, Greece"
+ },
+ "vegas": {
+  "file": "1/1c/Reflection_of_the_Flamingo_Hotel_in_front_of_the_Bellagio.jpg",
+  "license": "CC0",
+  "by": "Julian Lupyan",
+  "caption": "The Las Vegas Strip"
+ },
+ "shanghai": {
+  "file": "d/df/Pudong_Shanghai_November_2017_panorama.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "King of Hearts",
+  "caption": "Pudong, Shanghai"
+ },
+ "singapore": {
+  "file": "f/f3/ArtScience_Museum,_Marina_Bay_Sands,_Singapore.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Basile Morin",
+  "caption": "Marina Bay, Singapore"
+ },
+ "miami": {
+  "file": "7/77/Lifeguard_stand,_Miami_Beach.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Radomianin",
+  "caption": "Miami Beach, Florida"
+ },
+ "iceland": {
+  "file": "6/66/Goðafoss_Waterfall,_Iceland,_20240716_0832_1077.jpg",
+  "license": "CC BY 4.0",
+  "by": "Jakub Hałun",
+  "caption": "Goðafoss, Iceland"
+ },
+ "lounge1": {
+  "file": "3/38/16-07-05-Flughafen-Graz-RR2_0443.jpg",
+  "license": "CC BY-SA 3.0 AT",
+  "by": "Ralf Roletschek",
+  "caption": "An airport lounge bar in Graz, Austria"
+ },
+ "lounge2": {
+  "file": "8/87/16-07-05-Flughafen-Graz-RR2_0444.jpg",
+  "license": "CC BY-SA 3.0 AT",
+  "by": "Ralf Roletschek",
+  "caption": "An airport lounge in Graz, Austria"
+ },
+ "amalfi1": {
+  "file": "0/08/Positano_(Italy)_04.jpg",
+  "license": "CC BY 4.0",
+  "by": "Bernard Gagnon",
+  "caption": "Positano, on the Amalfi Coast"
+ },
+ "boston1": {
+  "file": "7/77/Boston_skyline_from_South_Boston_November_2015.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "King of Hearts",
+  "caption": "Boston from the harbor"
+ },
+ "boston2": {
+  "file": "9/9e/Charles_River_Esplanade_Boston_May_2018_panorama.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "King of Hearts",
+  "caption": "The Charles River, Boston"
+ },
+ "chicago1": {
+  "file": "8/8e/Skyline_de_Chicago_desde_el_centro,_Illinois,_Estados_Unidos,_2012-10-20,_DD_06.jpg",
+  "license": "CC BY-SA 3.0",
+  "by": "Diego Delso",
+  "caption": "The Chicago skyline"
+ },
+ "chicago2": {
+  "file": "d/de/Grant_Park,_Chicago,_Illinois,_Estados_Unidos,_2012-10-20,_DD_03.jpg",
+  "license": "CC BY-SA 3.0",
+  "by": "Diego Delso",
+  "caption": "Grant Park, Chicago"
+ },
+ "edinburgh": {
+  "file": "b/bb/Edinburgh_Castle_from_Esplanade_20211019.jpg",
+  "license": "CC BY-SA 3.0",
+  "by": "Daniel Kraft",
+  "caption": "Edinburgh Castle"
+ },
+ "krakow": {
+  "file": "5/51/Krakow_-_Cloth_Hall_from_Basilica_-_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Ingo Mehling",
+  "caption": "The Cloth Hall, Kraków"
+ },
+ "nashville": {
+  "file": "9/97/Nashville_from_Cumberland_River_September_2026_005.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "King of Hearts",
+  "caption": "Nashville from the Cumberland River"
+ },
+ "san-juan": {
+  "file": "f/ff/USA-2016-Puerto_Rico-San_Juan-Castillo_San_Felipe_del_Morro_Lighthouse_03.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Godot13",
+  "caption": "El Morro, San Juan"
+ },
+ "tallinn": {
+  "file": "5/57/Vistas_panorámicas_desde_Toompea,_Tallinn,_Estonia,_2012-08-05,_DD_16.JPG",
+  "license": "CC BY-SA 3.0",
+  "by": "Diego Delso",
+  "caption": "Tallinn Old Town"
+ },
+ "vancouver": {
+  "file": "7/7d/Skyline_of_Vancouver,_BC.jpg",
+  "license": "CC BY 4.0",
+  "by": "Quintin Soloviev",
+  "caption": "Downtown Vancouver"
+ },
+ "dublin1": {
+  "file": "9/92/River_Liffey,_Butt_Bridge_and_Loopline_Bridge.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Christian David",
+  "caption": "The River Liffey, Dublin"
+ },
+ "dublin2": {
+  "file": "1/1f/Dublin_Custom_House_in_2025.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Christian David",
+  "caption": "The Custom House, Dublin"
+ },
+ "dublin3": {
+  "file": "b/b5/Samuel_Beckett_Bridge_and_Sir_Rogerson's_Quay,_Dublin_20150807_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "DXR",
+  "caption": "The Samuel Beckett Bridge, Dublin"
+ },
+ "machu1": {
+  "file": "7/71/Machu_Picchu,_Perú,_2015-07-30,_DD_47.JPG",
+  "license": "CC BY-SA 4.0",
+  "by": "Diego Delso",
+  "caption": "Machu Picchu, Peru"
+ },
+ "machu2": {
+  "file": "d/d2/Machu_Picchu,_Perú,_2015-07-30,_DD_37.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Diego Delso",
+  "caption": "Machu Picchu from above"
+ },
+ "budapest1": {
+  "file": "9/98/Országház_Margit_híd_Budapest_2013.jpg",
+  "license": "CC BY 3.0",
+  "by": "Felix König",
+  "caption": "Budapest from the Danube"
+ },
+ "budapest2": {
+  "file": "b/ba/HUN-2015-Budapest-Hungarian_Parliament_(Budapest)_2015-02.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Godot13",
+  "caption": "The Hungarian Parliament, Budapest"
+ },
+ "phuket": {
+  "file": "2/2b/Banana_beach_Phuket_2017_-_06.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Anton Zelenov",
+  "caption": "Banana Beach, Phuket"
+ },
+ "tulum": {
+  "file": "b/bf/Tulum_-_God_of_the_Winds_Temple_03.JPG",
+  "license": "CC BY-SA 4.0",
+  "by": "Martin Falbisoner",
+  "caption": "The Tulum ruins, Mexico"
+ },
+ "santa-fe": {
+  "file": "3/3c/Adobe_pueblo_revival.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Daniel Schwen",
+  "caption": "Adobe architecture in Santa Fe"
+ },
+ "lisbon2": {
+  "file": "6/62/Tram_28_Lisbon_Portuguese.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Ввласенко",
+  "caption": "Tram 28, Lisbon"
+ },
+ "lisbon3": {
+  "file": "d/d5/Lisbon_BW_2018-10-03_13-34-55.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Berthold Werner",
+  "caption": "A tram in Lisbon"
+ },
+ "lisbon4": {
+  "file": "f/ff/Torre_de_Belém_and_wooden_bridge_-_landscape_view_-_Lisbon_-_2026-05-14.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Norbert Nagel",
+  "caption": "Belém Tower, Lisbon"
+ },
+ "lisbon5": {
+  "file": "c/c7/Lisbon_May_2013-16.jpg",
+  "license": "CC BY-SA 3.0",
+  "by": "Alvesgaspar",
+  "caption": "A street in Lisbon"
+ },
+ "lisbon6": {
+  "file": "3/3e/Lisbon_Alfama_Sao_Vicente_Pantheon_from_Sao_Jorge_Castle,_20250604_1714_9406.jpg",
+  "license": "CC BY 4.0",
+  "by": "Jakub Hałun",
+  "caption": "Alfama from the castle, Lisbon"
+ },
+ "lisbon7": {
+  "file": "d/d1/Alfama,_Lisbon_(DSC03373).jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Matti Blume",
+  "caption": "Rooftops in Alfama, Lisbon"
+ },
+ "porto2": {
+  "file": "e/e5/Puente_Don_Luis_I,_Oporto,_Portugal,_2012-05-09,_DD_13.JPG",
+  "license": "CC BY-SA 3.0",
+  "by": "Diego Delso",
+  "caption": "The Dom Luís I bridge, Porto"
+ },
+ "porto3": {
+  "file": "2/2c/Puente_de_Don_Luis_I,_Oporto,_Portugal,_2019-06-02,_DD_29-31_HDR.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Diego Delso",
+  "caption": "Porto at night"
+ },
+ "porto4": {
+  "file": "9/9e/Dom_Luis_I_bridge_from_Jardim_do_Morro_(1).jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Krzysztof Golik",
+  "caption": "Porto from Jardim do Morro"
+ },
+ "airport3": {
+  "file": "5/5b/Helsinki_airport_departure_hall_2.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "kallerna",
+  "caption": "The departure hall at Helsinki Airport"
+ },
+ "train3": {
+  "file": "0/0c/Paris_TGV_trains_gare_de_l'Est_P1260789.jpg",
+  "license": "CC BY-SA 4.0",
+  "by": "Ermell",
+  "caption": "TGV trains at Gare de l'Est, Paris"
+ },
+ "oahu": {
+  "file": "2/23/Hanauma_Bay,_Oahu,_Hawaii,_USA2.jpg",
+  "license": "CC BY-SA 3.0",
+  "by": "Diego Delso",
+  "caption": "Hanauma Bay, Oahu"
+ },
+ "portland-maine": {
+  "file": "4/4f/Portland_Head_Lighthouse_Ocean_Horizontal.JPG",
+  "license": "CC BY-SA 4.0",
+  "by": "Derek Ramsey",
+  "caption": "Portland Head Light, Maine"
+ },
+ "beach3": {
+  "file": "d/d5/Koh_Mak_(island),_Thailand,_Palm_trees_on_the_beach.jpg",
+  "license": "CC BY 4.0",
+  "by": "Vyacheslav Argenberg",
+  "caption": "A beach on Koh Mak, Thailand"
+ }
+}
