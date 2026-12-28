@@ -99,6 +99,11 @@ ${signup}
 </html>
 `;
 
+// Every ad on the site comes from site/ads.json. Replace the house ads there, or return a network tag here.
+const ADS = JSON.parse(await fs.readFile(path.join(ROOT, "site/ads.json"), "utf8"));
+const ad = (seed) => { const x = ADS[[...seed].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % ADS.length]; return `<aside class="ad" aria-label="Advertisement"><span>Advertisement</span><a href="${x.url}" rel="sponsored noopener"><strong>${esc(x.head)}</strong><em>${esc(x.copy)}</em><b>${esc(x.cta)}</b></a><small>${esc(x.name)} and ${NAME} are both 3787 McCree companies.</small></aside>`; };
+const withAd = (html, seed) => { let n = 0; const total = (html.match(/<\/p>/g) || []).length; return html.replace(/<\/p>/g, (m) => (++n === Math.min(2, total) ? m + ad(seed) : m)); };
+
 const all = await read(), news = all.filter((a) => !a.twin);
 await fs.rm(OUT, { recursive: true, force: true });
 await fs.cp(path.join(ROOT, "site/assets"), path.join(OUT, "assets"), { recursive: true });
@@ -107,13 +112,14 @@ const write = async (rel, data) => { const f = path.join(OUT, rel); await fs.mkd
 for (const a of all) {
   const more = spread(news.filter((n) => n.url !== a.url && n.section === a.section && n.photo.key !== a.photo.key)).slice(0, 4);
   await write(`${a.url.slice(1)}.html`, page({ title: `${a.title} | ${NAME}`, desc: a.desc, url: a.url, canon: a.twin || a.url, type: "article", image: a.photo.src,
-    body: `<article class="wrap read"><header>${kick(a)}<h1>${esc(a.title)}</h1>${a.lede ? `<p class="lede">${esc(a.lede)}</p>` : ""}<p class="by">By <strong>Mile Gazette staff</strong></p>${line(a)}</header>${figure(a.photo, true)}<div class="text">${a.body}<p class="note">Written with the help of AI. Prices, card fees and offers change, so confirm them with the company before you book or apply.${a.section === "cards" ? " This is general information, not financial advice." : ""}</p></div></article><section class="wrap strip"><h2>More in ${SECTIONS[a.section].toLowerCase()}</h2><div class="row">${more.map((m) => card(m)).join("")}</div></section>` }));
+    body: `<article class="wrap read"><header>${kick(a)}<h1>${esc(a.title)}</h1>${a.lede ? `<p class="lede">${esc(a.lede)}</p>` : ""}<p class="by">By <strong>Mile Gazette staff</strong></p>${line(a)}</header>${figure(a.photo, true)}<div class="text">${withAd(a.body, a.slug)}<p class="note">Written with the help of AI. Prices, card fees and offers change, so confirm them with the company before you book or apply.${a.section === "cards" ? " This is general information, not financial advice." : ""}</p></div></article><section class="wrap strip"><h2>More in ${SECTIONS[a.section].toLowerCase()}</h2><div class="row">${more.map((m) => card(m)).join("")}</div></section>` }));
 }
 const top = spread(news), [lead, l2, l3, ...rest] = top;
 await write("index.html", page({ title: `${NAME}: travel, points and what trips really cost`, desc: "Destination guides, booking help and plain talk about travel cards and points.", url: "/", front: true,
   body: `<div class="wrap front3"><div class="colA">${card(l2, "", true)}${rest.slice(0, 2).map((a) => card(a)).join("")}</div>
 <article class="story main">${kick(lead)}<h2><a href="${lead.url}">${esc(lead.title)}</a></h2><p class="deck">${esc(lead.lede)}</p>${line(lead)}${figure(lead.photo, true)}<div class="under">${rest.slice(2, 4).map((a) => card(a)).join("")}</div></article>
 <div class="colB">${card(l3, "", true)}<div class="box"><h2>More this month</h2><ol>${rest.slice(4, 10).map((a) => `<li><a href="${a.url}">${esc(a.title)}</a>${line(a)}</li>`).join("")}</ol></div></div></div>
+<div class="wrap">${ad("home")}</div>
 ${Object.keys(SECTIONS).map((s) => { const used = new Set(top.slice(0, 13).map((a) => a.url)), l = spread(news.filter((a) => a.section === s && !used.has(a.url))); return `<section class="wrap strip desk"><h2><a href="/${s}">${SECTIONS[s]}</a></h2><div class="row">${card(l[0], "wide", true)}${l.slice(1, 4).map((a) => card(a)).join("")}</div></section>`; }).join("")}
 <section class="wrap strip desk"><h2><a href="/tools">Calculators</a></h2><div class="row"><article class="story"><h3><a href="/tools#points-value">What are your points worth?</a></h3><p class="deck">Cents per point, after taxes and fees.</p></article><article class="story"><h3><a href="/tools#fees">What does the “free” flight cost?</a></h3><p class="deck">Add up the surcharges and compare with the cash fare.</p></article></div></section>` }));
 for (const [s, name] of Object.entries(SECTIONS)) {
