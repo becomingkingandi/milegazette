@@ -27,7 +27,7 @@ document.querySelectorAll("[data-newsletter]").forEach(form=>{
     if(!email.checkValidity()){email.reportValidity();return}
     button.disabled=true;button.textContent="Joining…";status.textContent="";
     try{
-      const response=await fetch("https://api.knolyz.com/api/v1/crm/capture",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email.value,source:"milegazette",tags:["newsletter"]})});
+      const response=await fetch("https://api.nyvolz.com/api/v1/crm/capture",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({creator_id:"af5e3dbe-7c24-4124-83dc-1438b29de077",email:email.value,source:"milegazette",tags:["newsletter"]})});
       if(!response.ok)throw new Error("capture failed");
       status.textContent="You’re on the list. Watch your inbox.";form.reset();
       if(typeof window.gtag==="function")window.gtag("event","newsletter_signup",{page_path:window.location.pathname});
